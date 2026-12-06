@@ -514,6 +514,18 @@ RPC_SWITCHES = (
         entity_class=RpcLedStripSwitch,
     ),
     RpcSwitchDescription(
+        key="ledstrip_audio_norm",
+        components=("ledstrip",),
+        sub_key="audio_norm",
+        translation_key="effect_audio_norm",
+        is_on=lambda status: bool(status["audio_norm"]),
+        method=lambda device, id_, value: device.ledstrip_set(
+            id_, {"audio_norm": value}
+        ),
+        supported=lambda _: True,
+        entity_class=RpcLedStripSwitch,
+    ),
+    RpcSwitchDescription(
         key="switch_in_locked",
         components=("switch",),
         translation_key="input_lock",

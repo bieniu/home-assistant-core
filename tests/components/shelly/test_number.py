@@ -44,6 +44,7 @@ from . import (
 )
 from .conftest import (
     MOCK_LEDSTRIP_STATUS_BLINK,
+    MOCK_LEDSTRIP_STATUS_LEVELBAR,
     MOCK_LEDSTRIP_STATUS_RAINBOW,
     MOCK_LEDSTRIP_STATUS_SOLID,
 )
@@ -684,10 +685,11 @@ async def test_cury_number_entity(
 
 
 @pytest.mark.parametrize(
-    ("control", "ledstrip_status"),
+    ("control", "entity_id", "ledstrip_status"),
     [
-        ("speed", MOCK_LEDSTRIP_STATUS_RAINBOW),
-        ("intensity", MOCK_LEDSTRIP_STATUS_BLINK),
+        ("speed", "number.test_name_effect_speed", MOCK_LEDSTRIP_STATUS_RAINBOW),
+        ("intensity", "number.test_name_effect_intensity", MOCK_LEDSTRIP_STATUS_BLINK),
+        ("audio_gain", "number.test_name_audio_gain", MOCK_LEDSTRIP_STATUS_LEVELBAR),
     ],
 )
 async def test_rpc_ledstrip_number(
@@ -697,10 +699,10 @@ async def test_rpc_ledstrip_number(
     snapshot: SnapshotAssertion,
     monkeypatch: pytest.MonkeyPatch,
     control: str,
+    entity_id: str,
     ledstrip_status: dict[str, Any],
 ) -> None:
     """Test RPC LED strip effect control number."""
-    entity_id = f"{NUMBER_DOMAIN}.test_name_effect_{control}"
     monkeypatch.setitem(
         mock_ledstrip_rpc_device.status, "ledstrip:0", deepcopy(ledstrip_status)
     )

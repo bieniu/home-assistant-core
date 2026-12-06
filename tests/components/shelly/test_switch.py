@@ -49,7 +49,11 @@ from . import (
     register_device,
     register_entity,
 )
-from .conftest import MOCK_LEDSTRIP_STATUS_RAINBOW, MOCK_LEDSTRIP_STATUS_SOLID
+from .conftest import (
+    MOCK_LEDSTRIP_STATUS_LEVELBAR,
+    MOCK_LEDSTRIP_STATUS_RAINBOW,
+    MOCK_LEDSTRIP_STATUS_SOLID,
+)
 
 DEVICE_BLOCK_ID = 4
 LIGHT_BLOCK_ID = 2
@@ -1329,46 +1333,64 @@ async def test_rpc_camera_privacy_switch(
     assert state.state == STATE_ON
 
 
-async def test_rpc_ledstrip_reverse_switch(
+@pytest.mark.parametrize(
+    ("control", "entity_id", "ledstrip_status"),
+    [
+        ("reverse", LEDSTRIP_ENTITY_ID, MOCK_LEDSTRIP_STATUS_RAINBOW),
+        (
+            "audio_norm",
+            f"{SWITCH_DOMAIN}.test_name_audio_normalization",
+            MOCK_LEDSTRIP_STATUS_LEVELBAR,
+        ),
+    ],
+)
+async def test_rpc_ledstrip_switch(
     hass: HomeAssistant,
     mock_ledstrip_rpc_device: Mock,
     entity_registry: EntityRegistry,
     snapshot: SnapshotAssertion,
     monkeypatch: pytest.MonkeyPatch,
+    control: str,
+    entity_id: str,
+    ledstrip_status: dict[str, Any],
 ) -> None:
-    """Test RPC LED strip reverse effect switch."""
+    """Test RPC LED strip effect control switch."""
+    monkeypatch.setitem(
+        mock_ledstrip_rpc_device.status, "ledstrip:0", deepcopy(ledstrip_status)
+    )
+
     await init_integration(hass, 4)
 
-    state = hass.states.get(LEDSTRIP_ENTITY_ID)
-    assert state == snapshot(name=f"{LEDSTRIP_ENTITY_ID}-state")
+    state = hass.states.get(entity_id)
+    assert state == snapshot(name=f"{entity_id}-state")
 
-    entry = entity_registry.async_get(LEDSTRIP_ENTITY_ID)
-    assert entry == snapshot(name=f"{LEDSTRIP_ENTITY_ID}-entry")
+    entry = entity_registry.async_get(entity_id)
+    assert entry == snapshot(name=f"{entity_id}-entry")
 
     await hass.services.async_call(
         SWITCH_DOMAIN,
         SwitchService.TURN_OFF,
-        {TargetKey.ENTITY_ID: LEDSTRIP_ENTITY_ID},
+        {TargetKey.ENTITY_ID: entity_id},
         blocking=True,
     )
-    mock_ledstrip_rpc_device.ledstrip_set.assert_called_once_with(0, {"reverse": False})
+    mock_ledstrip_rpc_device.ledstrip_set.assert_called_once_with(0, {control: False})
 
     mock_ledstrip_rpc_device.ledstrip_set.reset_mock()
     mutate_rpc_device_status(
-        monkeypatch, mock_ledstrip_rpc_device, "ledstrip:0", "reverse", False
+        monkeypatch, mock_ledstrip_rpc_device, "ledstrip:0", control, False
     )
     mock_ledstrip_rpc_device.mock_update()
 
-    assert (state := hass.states.get(LEDSTRIP_ENTITY_ID))
+    assert (state := hass.states.get(entity_id))
     assert state.state == STATE_OFF
 
     await hass.services.async_call(
         SWITCH_DOMAIN,
         SwitchService.TURN_ON,
-        {TargetKey.ENTITY_ID: LEDSTRIP_ENTITY_ID},
+        {TargetKey.ENTITY_ID: entity_id},
         blocking=True,
     )
-    mock_ledstrip_rpc_device.ledstrip_set.assert_called_once_with(0, {"reverse": True})
+    mock_ledstrip_rpc_device.ledstrip_set.assert_called_once_with(0, {control: True})
 
 
 @pytest.mark.parametrize(

@@ -427,6 +427,22 @@ RPC_NUMBERS: Final = (
         supported=lambda _: True,
         entity_class=RpcLedStripNumber,
     ),
+    RpcNumberDescription(
+        key="ledstrip_audio_gain",
+        components=("ledstrip",),
+        sub_key="audio_gain",
+        translation_key="effect_audio_gain",
+        native_min_value=0,
+        native_max_value=100,
+        native_step=1,
+        mode=NumberMode.SLIDER,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
+        method=lambda device, id_, value: device.ledstrip_set(
+            id_, {"audio_gain": round(value)}
+        ),
+        supported=lambda _: True,
+        entity_class=RpcLedStripNumber,
+    ),
 )
 
 

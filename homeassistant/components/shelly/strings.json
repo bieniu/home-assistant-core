@@ -360,6 +360,9 @@
       "display_brightness": {
         "name": "Display brightness"
       },
+      "effect_audio_gain": {
+        "name": "Audio gain"
+      },
       "effect_intensity": {
         "name": "Effect intensity"
       },
@@ -833,6 +836,9 @@
       },
       "cury_away_mode": {
         "name": "Away mode"
+      },
+      "effect_audio_norm": {
+        "name": "Audio normalization"
       },
       "effect_reverse": {
         "name": "Reverse effect"

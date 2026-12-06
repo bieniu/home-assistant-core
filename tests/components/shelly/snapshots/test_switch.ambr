@@ -249,7 +249,57 @@
     'state': 'off',
   })
 # ---
-# name: test_rpc_ledstrip_reverse_switch[switch.test_name_reverse_effect-entry]
+# name: test_rpc_ledstrip_switch[audio_norm-switch.test_name_audio_normalization-ledstrip_status1][switch.test_name_audio_normalization-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('shelly', '123456789ABC')]>,
+    'disabled_by': None,
+    'domain': 'switch',
+    'entity_category': None,
+    'entity_id': 'switch.test_name_audio_normalization',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Audio normalization',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Audio normalization',
+    'platform': 'shelly',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'effect_audio_norm',
+    'unique_id': '123456789ABC-ledstrip:0-ledstrip_audio_norm',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_rpc_ledstrip_switch[audio_norm-switch.test_name_audio_normalization-ledstrip_status1][switch.test_name_audio_normalization-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Test name Audio normalization',
+    }),
+    'context': <ANY>,
+    'entity_id': 'switch.test_name_audio_normalization',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'on',
+  })
+# ---
+# name: test_rpc_ledstrip_switch[reverse-switch.test_name_reverse_effect-ledstrip_status0][switch.test_name_reverse_effect-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -286,7 +336,7 @@
     'unit_of_measurement': None,
   })
 # ---
-# name: test_rpc_ledstrip_reverse_switch[switch.test_name_reverse_effect-state]
+# name: test_rpc_ledstrip_switch[reverse-switch.test_name_reverse_effect-ledstrip_status0][switch.test_name_reverse_effect-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Test name Reverse effect',

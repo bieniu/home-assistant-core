@@ -86,6 +86,7 @@
         'rainbow',
         'colorwipe',
         'aurora',
+        'levelbar',
         'ddp',
       ]),
       <LightEntityCapabilityAttribute.SUPPORTED_COLOR_MODES: 'supported_color_modes'>: list([
@@ -135,6 +136,7 @@
         'rainbow',
         'colorwipe',
         'aurora',
+        'levelbar',
         'ddp',
       ]),
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Test name',

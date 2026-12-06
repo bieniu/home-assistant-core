@@ -30,6 +30,9 @@
       "display_brightness": {
         "default": "mdi:brightness-6"
       },
+      "effect_audio_gain": {
+        "default": "mdi:microphone-settings"
+      },
       "effect_intensity": {
         "default": "mdi:brightness-percent"
       },
@@ -154,6 +157,9 @@
           "off": "mdi:home-import-outline",
           "on": "mdi:home-export-outline"
         }
+      },
+      "effect_audio_norm": {
+        "default": "mdi:waveform"
       },
       "effect_reverse": {
         "default": "mdi:swap-horizontal"

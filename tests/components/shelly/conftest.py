@@ -644,6 +644,17 @@ MOCK_LEDSTRIP_STATUS_SOLID = {
     "effect": "solid",
     "rgb": [255, 81, 68],
 }
+MOCK_LEDSTRIP_STATUS_LEVELBAR = {
+    "id": 0,
+    "on": False,
+    "brightness": 35,
+    "effect": "levelbar",
+    "palette": "pastel",
+    "speed": 76,
+    "intensity": 50,
+    "audio_gain": 26,
+    "audio_norm": True,
+}
 MOCK_LEDSTRIP_STATUS = {"ledstrip:0": MOCK_LEDSTRIP_STATUS_RAINBOW}
 
 MOCK_SCRIPTS = [
@@ -677,6 +688,10 @@ MOCK_LEDSTRIP_EFFECTS = {
     "aurora": {
         "name": "Aurora",
         "controls": ["bg_rgb", "palette", "intensity", "speed"],
+    },
+    "levelbar": {
+        "name": "Level Bar",
+        "controls": ["palette", "speed", "intensity", "audio_gain", "audio_norm"],
     },
     "ddp": {"name": "DDP Receiver", "controls": []},
 }
